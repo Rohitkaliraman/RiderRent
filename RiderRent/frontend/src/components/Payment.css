@@ -1,0 +1,166 @@
+.payment-page {
+  min-height: 85vh;
+  background: #f3f6fc;
+  padding: 40px 20px;
+}
+
+.payment-container {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 25px;
+}
+
+.payment-form-card,
+.payment-summary,
+.success-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #00000010;
+}
+
+.payment-form-card h1 {
+  color: #2458b8;
+}
+
+.payment-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.payment-options button {
+  flex: 1;
+  min-width: 100px;
+  padding: 13px 8px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.payment-options button.active {
+  background: #2458b8;
+  color: white;
+  border-color: #2458b8;
+}
+
+.payment-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-inputs label {
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.payment-inputs input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  box-sizing: border-box;
+  outline-color: #2458b8;
+}
+
+.card-row {
+  display: flex;
+  gap: 15px;
+}
+
+.card-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.pay-button,
+.success-card button,
+.payment-card button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #2458b8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pay-button:hover,
+.success-card button:hover {
+  background: #17418e;
+}
+
+.payment-summary img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.payment-summary h2 {
+  color: #2458b8;
+}
+
+.cash-message {
+  background: #eef5ff;
+  padding: 20px;
+  border-radius: 8px;
+  color: #2458b8;
+}
+
+.demo-note {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.success-card {
+  max-width: 450px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: white;
+  font-size: 45px;
+  line-height: 75px;
+  margin: auto;
+}
+
+.success-card h1 {
+  color: #16a34a;
+}
+
+.payment-card {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .payment-container {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-form-card,
+  .payment-summary {
+    padding: 20px;
+  }
+}
