@@ -4,7 +4,7 @@ const router = express.Router();
 
 const Booking = require("../models1/Booking");
 
-// Create Booking API
+// CREATE BOOKING
 router.post("/", async (req, res) => {
   try {
     const {
@@ -38,7 +38,6 @@ router.post("/", async (req, res) => {
 
   } catch (error) {
     console.error("Booking Error:", error);
-
     res.status(500).json({
       success: false,
       message: "Booking could not be saved!",
@@ -47,7 +46,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Get All Bookings API
+// GET ALL BOOKINGS
 router.get("/", async (req, res) => {
   try {
     const bookings = await Booking.find().sort({ createdAt: -1 });
@@ -65,7 +64,54 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Get Booking By ID
+// UPDATE BOOKING STATUS
+router.patch("/:id", async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const allowedStatuses = [
+      "Pending",
+      "Confirmed",
+      "Cancelled"
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid booking status!"
+      });
+    }
+
+    const booking = await Booking.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true, runValidators: true }
+    );
+
+    if (!booking) {
+      return res.status(404).json({
+        success: false,
+        message: "Booking not found!"
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Booking status updated successfully!",
+      booking
+    });
+
+  } catch (error) {
+    console.error("Status Update Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+});
+
+// GET BOOKING BY ID
 router.get("/:id", async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);

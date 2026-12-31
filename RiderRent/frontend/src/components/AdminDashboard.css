@@ -1,0 +1,805 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f4f7fb;
+  font-family: 'Inter', sans-serif;
+  color: #172033;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #111827;
+  color: white;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+  padding: 5px 12px 35px;
+}
+
+.admin-logo > span > span {
+  color: #60a5fa;
+}
+
+.sidebar-label {
+  color: #8190a7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 12px;
+  margin-bottom: 14px;
+}
+
+.admin-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #aab5c6;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: .2s;
+}
+
+.admin-menu-item:hover,
+.admin-menu-item.active {
+  background: #2563eb;
+  color: white;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.admin-menu-item.logout:hover {
+  background: #dc2626;
+}
+
+/* MAIN AREA */
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 32px;
+}
+
+.admin-header {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.admin-header h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.admin-header p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #8993a5;
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.admin-notification {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e5eaf1;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #dbeafe;
+  color: #2563eb;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.admin-profile b {
+  display: block;
+  font-size: 12px;
+}
+
+.admin-profile small {
+  display: block;
+  margin-top: 4px;
+  color: #8993a5;
+  font-size: 10px;
+}
+
+.admin-mobile-menu {
+  display: none;
+}
+
+/* WELCOME */
+
+.admin-welcome {
+  min-height: 185px;
+  background: linear-gradient(120deg, #1d4ed8, #2563eb, #3b82f6);
+  border-radius: 16px;
+  padding: 30px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.admin-welcome span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  opacity: .8;
+}
+
+.admin-welcome h1 {
+  font-size: 28px;
+  margin: 12px 0 8px;
+}
+
+.admin-welcome p {
+  font-size: 13px;
+  opacity: .85;
+  margin: 0;
+}
+
+.admin-welcome-icon {
+  opacity: .3;
+}
+
+/* STAT CARDS */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.admin-stat-card {
+  background: white;
+  padding: 20px;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #17203305;
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+}
+
+.stat-icon.blue {
+  color: #2563eb;
+  background: #eaf1ff;
+}
+
+.stat-icon.green {
+  color: #16a36a;
+  background: #e5f8ef;
+}
+
+.stat-icon.orange {
+  color: #e99a20;
+  background: #fff5e5;
+}
+
+.stat-icon.purple {
+  color: #8955d9;
+  background: #f2eaff;
+}
+
+.admin-stat-card p {
+  color: #8993a5;
+  font-size: 11px;
+  margin: 0 0 8px;
+}
+
+.admin-stat-card h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.admin-stat-card small {
+  color: #9ba5b5;
+  font-size: 10px;
+}
+
+/* CONTENT CARDS */
+
+.admin-content-card {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px #17203305;
+  min-width: 0;
+}
+
+.admin-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.admin-section-heading h2,
+.admin-content-card > h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #172033;
+}
+
+.admin-section-heading p {
+  color: #8993a5;
+  font-size: 11px;
+  margin: 7px 0 0;
+}
+
+.admin-section-heading > button {
+  background: #edf4ff;
+  border: none;
+  color: #2563eb;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* SEARCH AND BUTTONS */
+
+.admin-search {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #8993a5;
+}
+
+.admin-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 190px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.admin-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.admin-primary-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* BOOKING TABLE */
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table th {
+  background: #f8fafc;
+  color: #8190a7;
+  padding: 14px 12px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.admin-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  color: #475569;
+  font-size: 11px;
+}
+
+.admin-table td b {
+  color: #172033;
+}
+
+.admin-table select {
+  border: 1px solid #dce3ed;
+  padding: 8px;
+  border-radius: 7px;
+  background: white;
+  color: #475569;
+  font-size: 11px;
+}
+
+.admin-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.admin-status.confirmed {
+  background: #e5f8ef;
+  color: #16a36a;
+}
+
+.admin-status.pending {
+  background: #fff5e5;
+  color: #d58a18;
+}
+
+.admin-status.cancelled {
+  background: #fff0f0;
+  color: #dc4444;
+}
+
+/* CUSTOMERS */
+
+.admin-muted {
+  color: #8993a5;
+  font-size: 12px;
+}
+
+.admin-customer-list {
+  margin-top: 20px;
+}
+
+.admin-customer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+/* REVENUE */
+
+.admin-revenue-total {
+  color: #2563eb;
+  font-size: 35px;
+  margin: 25px 0 10px;
+}
+
+/* FLEET MANAGEMENT */
+
+.fleet-heading {
+  align-items: center;
+}
+
+.fleet-count {
+  margin-top: 12px !important;
+  color: #64748b !important;
+}
+
+.fleet-add-btn {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.vehicle-form {
+  background: #f8faff;
+  border: 1px solid #e1e9f7;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 20px 0;
+}
+
+.vehicle-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.vehicle-form-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #172033;
+}
+
+.vehicle-close-btn {
+  border: none;
+  background: #e8edf7;
+  border-radius: 8px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+}
+
+.vehicle-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.vehicle-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vehicle-form-grid input,
+.vehicle-form-grid select {
+  width: 100%;
+  height: 43px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: white;
+  color: #263449;
+  outline: none;
+  font-family: inherit;
+}
+
+.vehicle-form-grid input:focus,
+.vehicle-form-grid select:focus {
+  border-color: #2563eb;
+}
+
+.vehicle-image-field {
+  grid-column: 1 / -1;
+}
+
+.vehicle-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.vehicle-cancel-btn {
+  border: 1px solid #dce3ed;
+  background: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.vehicle-form-actions .admin-primary-btn {
+  margin: 0;
+}
+
+.fleet-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 20px 0;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fleet-card {
+  border: 1px solid #e9edf4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  transition: .25s;
+}
+
+.fleet-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #17203312;
+}
+
+.fleet-image {
+  height: 165px;
+  background: #edf3fc;
+  display: grid;
+  place-items: center;
+  color: #7d91b2;
+  overflow: hidden;
+}
+
+.fleet-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fleet-card-body {
+  padding: 16px;
+}
+
+.fleet-card-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.fleet-card-title h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 15px;
+}
+
+.fleet-card-title p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: #8993a5;
+}
+
+.fleet-type {
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #eaf1ff;
+  color: #2563eb;
+}
+
+.fleet-type.bike {
+  background: #f2eaff;
+  color: #8955d9;
+}
+
+.fleet-card-body > h2 {
+  color: #2563eb;
+  font-size: 21px;
+  margin: 17px 0 8px;
+}
+
+.fleet-card-body > h2 small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8993a5;
+}
+
+.fleet-details {
+  color: #8993a5;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.fleet-status-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fleet-status-label select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #e1e7f0;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+}
+
+.fleet-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.fleet-actions button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid #dce7fb;
+  background: #edf4ff;
+  color: #2563eb;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fleet-actions .fleet-delete-btn {
+  color: #dc4444;
+  background: #fff0f0;
+  border-color: #ffdddd;
+}
+
+.fleet-empty {
+  text-align: center;
+  padding: 45px 15px;
+  color: #8993a5;
+}
+
+.fleet-empty h3 {
+  color: #263449;
+  margin-bottom: 5px;
+}
+
+.fleet-empty p {
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    z-index: 100;
+    transition: .25s;
+  }
+
+  .admin-sidebar.open {
+    left: 0;
+  }
+
+  .admin-main {
+    width: 100%;
+    padding: 18px 14px;
+  }
+
+  .admin-mobile-menu {
+    display: block;
+    border: none;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .admin-header {
+    gap: 12px;
+  }
+
+  .admin-header-right {
+    gap: 8px;
+  }
+
+  .admin-profile small {
+    display: none;
+  }
+
+  .admin-welcome {
+    padding: 24px 20px;
+  }
+
+  .admin-welcome h1 {
+    font-size: 22px;
+  }
+
+  .admin-welcome-icon {
+    display: none;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .admin-content-card {
+    padding: 16px;
+  }
+
+  .admin-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-search,
+  .admin-search input {
+    width: 100%;
+  }
+
+  .vehicle-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-image-field {
+    grid-column: auto;
+  }
+
+  .fleet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fleet-heading {
+    align-items: flex-start;
+  }
+
+  .fleet-add-btn {
+    width: 100%;
+  }
+}

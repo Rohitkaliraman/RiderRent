@@ -1,16 +1,12 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  CarFront,
-  Bike,
-  MapPin,
-  CalendarDays,
-  Search,
-  ShieldCheck,
-  Clock,
-  Headphones,
-  Star
+  CarFront, Bike, MapPin, CalendarDays, Search,
+  ShieldCheck, Clock, Headphones, Star,
+  ArrowRight, CheckCircle2, Zap, Award
 } from "lucide-react";
+import "./Home.css";
 
 function Home() {
   const [category, setCategory] = useState("car");
@@ -24,225 +20,254 @@ function Home() {
 
     const params = new URLSearchParams({
       type: category,
-      location: location,
-      date: date
+      location,
+      date
     });
 
-    navigate`(/vehicles?${params.toString()})`;
+    navigate(`/vehicles?${params.toString()}`);
   }
 
   return (
-    <div className="home">
+    <main className="premium-home">
 
-      {/* Hero Section */}
-      <section className="hero">
+      {/* HERO */}
+      <section className="premium-hero">
 
-        <div className="hero-content">
+        <div className="hero-glow"></div>
 
-          <span className="tagline">
-            YOUR JOURNEY, YOUR RULES
-          </span>
+        <div className="premium-hero-content">
+
+          <div className="premium-badge">
+            <Zap size={15} />
+            PREMIUM CAR & BIKE RENTALS
+          </div>
 
           <h1>
-            Find Your Perfect
-            <span> Ride Today.</span>
+            Drive Your
+            <span> Dreams.</span>
+            <br />
+            Explore The
+            <span> World.</span>
           </h1>
 
           <p>
-            Rent your favourite car or bike at affordable
-            prices. Easy booking, secure payment and
-            a comfortable journey.
+            Discover premium cars and bikes for every journey.
+            Easy booking, transparent pricing and unforgettable rides.
           </p>
 
-          <div className="hero-buttons">
-
-            <Link to="/cars" className="primary-btn">
-              Explore Cars
+          <div className="premium-hero-actions">
+            <Link to="/cars" className="premium-primary-btn">
+              Explore Vehicles <ArrowRight size={18} />
             </Link>
 
-            <Link to="/bikes" className="outline-btn">
+            <Link to="/bikes" className="premium-secondary-btn">
               Explore Bikes
             </Link>
+          </div>
+
+          <div className="hero-trust">
+
+            <div className="trust-rating">
+              <Star size={17} fill="#fbbf24" color="#fbbf24" />
+              <strong>4.9/5</strong>
+            </div>
+
+            <span>Premium rental experience</span>
 
           </div>
 
         </div>
 
-        <div className="hero-image">
+        <div className="premium-hero-image">
 
           <img
-            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000"
-            alt="Luxury rental car"
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400&auto=format&fit=crop&q=85"
+            alt="Premium luxury car"
           />
 
-          <div className="floating-card">
-            <span>
-              <Star size={16} fill="currentColor" />
-              4.9/5
-            </span>
+          <div className="hero-image-overlay"></div>
 
-            <p>Trusted Rental Service</p>
+          <div className="hero-floating-card">
+            <div className="floating-icon">
+              <Award size={23} />
+            </div>
+            <div>
+              <strong>Premium Experience</strong>
+              <span>Every ride matters.</span>
+            </div>
           </div>
 
         </div>
 
       </section>
 
-      {/* Vehicle Search Section */}
-      <section className="search-section">
+      {/* SEARCH */}
+      <section className="premium-search-section">
 
-        <div className="category-tabs">
+        <div className="search-heading">
+          <span>FIND YOUR RIDE</span>
+          <h2>Where would you like to go?</h2>
+        </div>
 
-          <button
-            type="button"
-            className={category === "car" ? "active" : ""}
-            onClick={() => setCategory("car")}
-          >
-            <CarFront size={19} />
-            Cars
-          </button>
+        <div className="premium-search-card">
 
-          <button
-            type="button"
-            className={category === "bike" ? "active" : ""}
-            onClick={() => setCategory("bike")}
-          >
-            <Bike size={19} />
-            Bikes
-          </button>
+          <div className="premium-category-tabs">
+
+            <button
+              type="button"
+              className={category === "car" ? "selected" : ""}
+              onClick={() => setCategory("car")}
+            >
+              <CarFront size={20} /> Cars
+            </button>
+
+            <button
+              type="button"
+              className={category === "bike" ? "selected" : ""}
+              onClick={() => setCategory("bike")}
+            >
+              <Bike size={20} /> Bikes
+            </button>
+
+          </div>
+
+          <form onSubmit={searchVehicles} className="premium-search-form">
+
+            <div className="premium-input-group">
+              <MapPin size={22} />
+              <div>
+                <label>Pickup Location</label>
+                <input
+                  type="text"
+                  placeholder="Enter your city"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="premium-input-group">
+              <CalendarDays size={22} />
+              <div>
+                <label>Pickup Date</label>
+                <input
+                  type="date"
+                  value={date}
+                  min={new Date().toLocaleDateString("en-CA")}
+                  onChange={(e) => setDate(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" className="premium-search-btn">
+              <Search size={19} />
+              Find Ride
+            </button>
+
+          </form>
 
         </div>
 
-        <form
-          className="search-box"
-          onSubmit={searchVehicles}
-        >
+      </section>
 
-          <div className="search-field">
+      {/* STATS */}
+      <section className="premium-stats">
 
-            <MapPin />
+        <div>
+          <h2>500+</h2>
+          <p>Happy Customers</p>
+        </div>
 
-            <div>
-              <label>Location</label>
+        <div>
+          <h2>100+</h2>
+          <p>Premium Vehicles</p>
+        </div>
 
-              <input
-                type="text"
-                placeholder="Enter city"
-                value={location}
-                onChange={(e) =>
-                  setLocation(e.target.value)
-                }
-                required
-              />
-            </div>
+        <div>
+          <h2>4.9/5</h2>
+          <p>Customer Rating</p>
+        </div>
 
-          </div>
-
-          <div className="search-field">
-
-            <CalendarDays />
-
-            <div>
-              <label>Pickup Date</label>
-
-              <input
-                type="date"
-                value={date}
-                min={new Date().toISOString().split("T")[0]}
-                onChange={(e) =>
-                  setDate(e.target.value)
-                }
-                required
-              />
-            </div>
-
-          </div>
-
-          <button
-            type="submit"
-            className="search-btn"
-          >
-            <Search size={18} />
-            Search
-          </button>
-
-        </form>
+        <div>
+          <h2>24/7</h2>
+          <p>Customer Support</p>
+        </div>
 
       </section>
 
-      {/* Features Section */}
-      <section className="features">
+      {/* FEATURES */}
+      <section className="premium-features">
 
-        <div className="section-heading">
-
-          <span>WHY CHOOSE US</span>
-
-          <h2>Make Your Journey Easy</h2>
-
+        <div className="premium-section-heading">
+          <span>WHY RIDERENT</span>
+          <h2>Experience The Difference</h2>
           <p>
-            Everything you need for a comfortable ride.
+            Everything you need for a smooth and memorable journey.
           </p>
-
         </div>
 
-        <div className="feature-grid">
+        <div className="premium-feature-grid">
 
-          <div className="feature-card">
-
-            <ShieldCheck />
-
+          <div className="premium-feature-card">
+            <div className="premium-feature-icon">
+              <ShieldCheck size={30} />
+            </div>
             <h3>Safe & Secure</h3>
-
             <p>
-              Verified vehicles and secure booking experience.
+              Verified vehicles and a secure booking experience
+              for every customer.
             </p>
-
+            <CheckCircle2 size={19} className="feature-check" />
           </div>
 
-          <div className="feature-card">
-
-            <Clock />
-
+          <div className="premium-feature-card">
+            <div className="premium-feature-icon">
+              <Clock size={30} />
+            </div>
             <h3>Quick Booking</h3>
-
             <p>
-              Book your favourite vehicle in just a few steps.
+              Find and book your favourite vehicle
+              in just a few simple steps.
             </p>
-
+            <CheckCircle2 size={19} className="feature-check" />
           </div>
 
-          <div className="feature-card">
-
-            <Headphones />
-
-            <h3>24/7 Support</h3>
-
+          <div className="premium-feature-card">
+            <div className="premium-feature-icon">
+              <Headphones size={30} />
+            </div>
+            <h3>24/7 Assistance</h3>
             <p>
-              Customer support whenever you need assistance.
+              Get assistance whenever you need help
+              during your rental journey.
             </p>
-
+            <CheckCircle2 size={19} className="feature-check" />
           </div>
 
         </div>
 
       </section>
 
-      {/* Call To Action */}
-      <section className="cta">
+      {/* CTA */}
+      <section className="premium-cta">
 
-        <h2>Ready for Your Next Journey?</h2>
+        <div>
+          <span>YOUR NEXT ADVENTURE STARTS HERE</span>
+          <h2>Ready To Hit The Road?</h2>
+          <p>
+            Your perfect ride is just one booking away.
+          </p>
+        </div>
 
-        <p>
-          Choose your vehicle and start exploring.
-        </p>
-
-        <Link to="/cars" className="primary-btn">
-          Book Your Ride
+        <Link to="/vehicles" className="premium-cta-btn">
+          Book Your Ride <ArrowRight size={18} />
         </Link>
 
       </section>
 
-    </div>
+    </main>
   );
 }
 
