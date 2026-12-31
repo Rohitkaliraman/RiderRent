@@ -9,13 +9,16 @@ const bookingRoutes = require("./routes/bookingRoutes");
 
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
+// Home Route
 app.get("/", (req, res) => {
   res.send("RideRent Backend is Running!");
 });
 
+// Test API
 app.get("/api/test", (req, res) => {
   res.json({
     success: true,
@@ -23,12 +26,27 @@ app.get("/api/test", (req, res) => {
   });
 });
 
+// Vehicle Routes
 app.use("/api/vehicles", vehicleRoutes);
+
+// Booking Routes
 app.use("/api/bookings", bookingRoutes);
 
+// Server Port
 const PORT = process.env.PORT || 5000;
 
-mongoose.connect(process.env.MONGO_URI)
+// MongoDB Connection
+const mongoURL = process.env.MONGO_URI || process.env.MONGODB_URI;
+
+console.log("Mongo URI loaded:", Boolean(mongoURL));
+
+if (!mongoURL) {
+  console.error("ERROR: MongoDB URI is missing!");
+  process.exit(1);
+}
+
+mongoose
+  .connect(mongoURL)
   .then(() => {
     console.log("MongoDB Connected Successfully!");
 
@@ -38,4 +56,5 @@ mongoose.connect(process.env.MONGO_URI)
   })
   .catch((error) => {
     console.error("MongoDB Connection Error:", error.message);
+    process.exit(1);
   });
